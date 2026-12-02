@@ -1,0 +1,69 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "request": {
+    "method": "getAccountInfo",
+    "params": [
+      "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      {
+        "encoding": "jsonParsed",
+        "commitment": "confirmed"
+      }
+    ]
+  },
+  "response": {
+    "http": 200,
+    "ms": 445,
+    "receivedAt": "2026-12-02T14:51:09.768Z",
+    "body": {
+      "jsonrpc": "2.0",
+      "result": {
+        "context": {
+          "apiVersion": "4.4.2",
+          "slot": 476608526
+        },
+        "value": {
+          "data": {
+            "parsed": {
+              "info": {
+                "decimals": 6,
+                "extensions": [
+                  {
+                    "extension": "metadataPointer",
+                    "state": {
+                      "authority": null,
+                      "metadataAddress": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM"
+                    }
+                  },
+                  {
+                    "extension": "tokenMetadata",
+                    "state": {
+                      "additionalMetadata": [],
+                      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+                      "name": "Claudia",
+                      "symbol": "CLAUDIA",
+                      "updateAuthority": null,
+                      "uri": "https://md.sdfgsdfsdf.uk/metadata/mJFdP4p2"
+                    }
+                  }
+                ],
+                "freezeAuthority": null,
+                "isInitialized": true,
+                "mintAuthority": null,
+                "supply": "946211905611477"
+              },
+              "type": "mint"
+            },
+            "program": "spl-token-2022",
+            "space": 374
+          },
+          "executable": false,
+          "lamports": 2184821089,
+          "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "rentEpoch": 18446744073709552000,
+          "space": 374
+        }
+      },
+      "id": 1
+    }
+  }
+}

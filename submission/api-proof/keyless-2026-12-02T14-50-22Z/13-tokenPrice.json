@@ -1,0 +1,29 @@
+{
+  "endpoint": "tokenPrice",
+  "request": {
+    "method": "GET",
+    "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,So11111111111111111111111111111111111111112",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "ms": 154,
+    "receivedAt": "2026-12-02T14:51:03.298Z",
+    "servedBy": "geckoterminal-public",
+    "bytes": 309,
+    "body": {
+      "data": {
+        "id": "e20b2e9a-bc3d-4fb1-8ca5-70a9ca983c1f",
+        "type": "simple_token_price",
+        "attributes": {
+          "token_prices": {
+            "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": "0.0143854980047749253913197962320122497959241377641752727395268628",
+            "So11111111111111111111111111111111111111112": "72.197810160576881100571492527"
+          }
+        }
+      }
+    }
+  }
+}

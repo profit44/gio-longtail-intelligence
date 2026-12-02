@@ -1,0 +1,23 @@
+{
+  "endpoint": "tokensMulti",
+  "request": {
+    "method": "GET",
+    "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,So11111111111111111111111111111111111111112",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 429,
+    "ms": 22,
+    "receivedAt": "2026-12-02T14:51:00.143Z",
+    "servedBy": "geckoterminal-public",
+    "bytes": 272,
+    "body": {
+      "status": {
+        "error_code": 429,
+        "error_message": "You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits and use the onchain endpoints: https://docs.coingecko.com/reference/endpoint-overview"
+      }
+    }
+  }
+}

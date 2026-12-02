@@ -1,0 +1,69 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "request": {
+    "method": "getSignaturesForAddress",
+    "params": [
+      "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      {
+        "limit": 50,
+        "commitment": "confirmed"
+      }
+    ]
+  },
+  "response": {
+    "http": 200,
+    "ms": 459,
+    "receivedAt": "2026-12-02T14:51:10.927Z",
+    "body": {
+      "jsonrpc": "2.0",
+      "result": [
+        {
+          "blockTime": 1796223069,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "4Zo5VQsTjq24shSUF2PCFFXUES3dufZ3MDJaxF3wQfppG1bBXT5dXbQ4HH6ve33ZRZM1CjB9v5D5U9mRZgrSJn5m",
+          "slot": 476608527,
+          "transactionIndex": 78
+        },
+        {
+          "blockTime": 1796223068,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "4641oWdJHuMZ2YX8GQ1xtQtfVy7Xtd7R99CLbxWJBZHDSJ2N94kqaRF7aGr7HLm4agRwxKFmpfmjLGRG6wuTDT2X",
+          "slot": 476608522,
+          "transactionIndex": 83
+        },
+        {
+          "blockTime": 1796223068,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "382rdAQJCQcLo2AFGcujkbMUw6BGnV14YTEMooXGk84x7kcHRHyqfoGfoixo27egeHdicdwvudQ5FgVSs8t4BtRG",
+          "slot": 476608521,
+          "transactionIndex": 556
+        },
+        {
+          "blockTime": 1796223065,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "3yKrgQTEoRRp5CjPnYJ4M7hX2BMRx3i6ehXHrYaeXrhagUpnbmzjcQzjfR25GeShpmXq4ex4bRi93fL145STuTeU",
+          "slot": 476608510,
+          "transactionIndex": 262
+        },
+        {
+          "blockTime": 1796223065,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "G9dyqhWVv5bGtvjT7YGXpBqTqR4ighwHjEArDNqyJsGXKczVQsEJqUNVuRKf6SGv267woEo7NNQh2ZLN1scP2RK",
+          "slot": 476608510,
+          "transactionIndex": 82
+        }
+      ],
+      "id": 1
+    }
+  }
+}

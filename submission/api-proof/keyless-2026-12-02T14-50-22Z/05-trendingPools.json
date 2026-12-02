@@ -1,0 +1,24 @@
+{
+  "endpoint": "trendingPools",
+  "request": {
+    "method": "GET",
+    "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/trending_pools?include=base_token%2Cquote_token%2Cdex&page=1",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 401,
+    "ms": 81,
+    "receivedAt": "2026-12-02T14:50:38.402Z",
+    "servedBy": "coingecko-keyless",
+    "bytes": 216,
+    "body": {
+      "status": {
+        "timestamp": "2026-12-02T14:50:38.364Z",
+        "error_code": 401,
+        "error_message": "Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en/api/pricing."
+      }
+    }
+  }
+}

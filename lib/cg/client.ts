@@ -34,6 +34,7 @@ export function configFromEnv(env: Record<string, string | undefined> = process.
     plan,
     timeoutMs: Number(env.COINGECKO_TIMEOUT_MS) > 0 ? Number(env.COINGECKO_TIMEOUT_MS) : 9000,
     maxRetries: env.COINGECKO_MAX_RETRIES !== undefined ? Math.max(0, Number(env.COINGECKO_MAX_RETRIES) || 0) : 2,
+    ...(env.COINGECKO_SPACING_MS !== undefined ? { spacingMs: Object.fromEntries((["coingecko-pro", "coingecko-demo", "coingecko-keyless", "geckoterminal-public"] as const).map((k) => [k, Number(env.COINGECKO_SPACING_MS) || 0])) } : {}),
   };
 }
 
