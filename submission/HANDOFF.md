@@ -1,0 +1,17 @@
+# Handoff
+
+- **Repo:** https://github.com/profit44/gio-longtail-intelligence (public). Release v1.0.0 carries the video and subtitles.
+- **Live:** https://gio-longtail-intelligence.vercel.app
+  - Vercel team profit44, project `gio-longtail-intelligence`, Node 24
+  - Env vars: `LEDGER_URL` and `SNAPSHOT_URL` are set. No CoinGecko key yet.
+  - Pushes do **not** auto-deploy, because no Git integration is connected. Redeploy from the dashboard or via the API with gitSource. The scheduled agent's data commits reach the live site anyway, because the app reads `LEDGER_URL` and `SNAPSHOT_URL` from raw GitHub at runtime.
+- **Autonomous agent:** `.github/workflows/agent.yml` runs at minute 17 every 3 h (UTC) and can also be run manually. It commits `data/ledger.jsonl`, `data/latest-scan.json` and `data/track-summary.json`. It refuses to write if the chain is broken.
+- **Video pipeline:** `/workspace/gio-longtail-video` on the build box (`record.mjs` → `build.py`; Piper TTS + ffmpeg). It is not in the repo.
+- **Unfinished or open items:**
+  - Claim the Analyst key and configure it (user)
+  - Upload the video to YouTube or Loom (user)
+  - Real Phantom and devnet anchor test (user)
+  - Optional LLM narrative (not built)
+  - The track record needs time to fill
+  - Optionally re-record the demo near the deadline with graded results
+  - Submission (user, via browser)

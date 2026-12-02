@@ -1,0 +1,27 @@
+
+Running 18 tests using 1 worker
+
+(node:795279) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/app.e2e.ts:33:1 › radar: live/snapshot label, attribution, cards with labelled claims, 10-step agent trace (3.1s)
+  ✓   2 [desktop] › tests/app.e2e.ts:45:1 › discovery table sorts and links to research (2.3s)
+  ✓   3 [desktop] › tests/app.e2e.ts:55:1 › research report: verdict, chart, on-chain cross-check, sources, hash (30.5s)
+  ✓   4 [desktop] › tests/app.e2e.ts:67:1 › wallet: Wallet Standard connect (mock wallet) → SPL holdings priced by CoinGecko with exit risk (3.0s)
+  ✓   5 [desktop] › tests/app.e2e.ts:77:1 › wallet: paste-an-address path and invalid input error (2.1s)
+  ✓   6 [desktop] › tests/app.e2e.ts:85:1 › devnet anchor: builds a Memo tx for solana:devnet and asks the wallet to sign (mock wallet) (30.9s)
+  ✓   7 [desktop] › tests/app.e2e.ts:102:1 › track record: hash chain verified, grading rules shown (2.7s)
+  ✓   8 [desktop] › tests/app.e2e.ts:108:1 › API health: endpoints table and Solana slot (2.4s)
+  ✓   9 [desktop] › tests/app.e2e.ts:115:1 › security: no API key or token patterns in page HTML or API responses; security headers set (4.0s)
+(node:796170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [android] › tests/app.e2e.ts:33:1 › radar: live/snapshot label, attribution, cards with labelled claims, 10-step agent trace (2.2s)
+  ✓  11 [android] › tests/app.e2e.ts:45:1 › discovery table sorts and links to research (3.0s)
+  ✓  12 [android] › tests/app.e2e.ts:55:1 › research report: verdict, chart, on-chain cross-check, sources, hash (4.0s)
+  ✓  13 [android] › tests/app.e2e.ts:67:1 › wallet: Wallet Standard connect (mock wallet) → SPL holdings priced by CoinGecko with exit risk (4.7s)
+  ✓  14 [android] › tests/app.e2e.ts:77:1 › wallet: paste-an-address path and invalid input error (2.2s)
+  ✓  15 [android] › tests/app.e2e.ts:85:1 › devnet anchor: builds a Memo tx for solana:devnet and asks the wallet to sign (mock wallet) (30.8s)
+  ✓  16 [android] › tests/app.e2e.ts:102:1 › track record: hash chain verified, grading rules shown (2.4s)
+  ✓  17 [android] › tests/app.e2e.ts:108:1 › API health: endpoints table and Solana slot (2.6s)
+  ✓  18 [android] › tests/app.e2e.ts:115:1 › security: no API key or token patterns in page HTML or API responses; security headers set (3.8s)
+
+  18 passed (2.3m)
