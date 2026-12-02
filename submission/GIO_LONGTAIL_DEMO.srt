@@ -1,0 +1,196 @@
+1
+00:00:03,300 --> 00:00:07,121
+Long-tail Solana tokens move long before anyone writes about them.
+
+2
+00:00:07,171 --> 00:00:09,526
+Most screeners just show a list of pumps.
+
+3
+00:00:09,576 --> 00:00:12,929
+GIO Longtail Intelligence is an autonomous research agent.
+
+4
+00:00:12,979 --> 00:00:16,213
+It finds early on-chain activity with the CoinGecko API,
+
+5
+00:00:16,263 --> 00:00:20,730
+checks it against Solana itself, and shows its evidence and its track record.
+
+6
+00:00:21,687 --> 00:00:24,009
+The Radar is the agent's latest scan.
+
+7
+00:00:24,059 --> 00:00:25,612
+It runs ten logged steps:
+
+8
+00:00:25,662 --> 00:00:30,420
+discovery from CoinGecko's on-chain trending and new pools, market context,
+
+9
+00:00:30,470 --> 00:00:34,074
+validation, then a deep dive on the strongest candidates.
+
+10
+00:00:34,124 --> 00:00:38,754
+Every card answers the same questions: what is happening, why it matters,
+
+11
+00:00:38,804 --> 00:00:42,857
+what changed, the evidence, the risks, and what data is missing.
+
+12
+00:00:43,808 --> 00:00:46,979
+Each claim is labelled as fact, estimate or opinion.
+
+13
+00:00:47,029 --> 00:00:48,527
+Scores are deterministic.
+
+14
+00:00:48,577 --> 00:00:52,120
+Opportunity comes from volume acceleration, buyer breadth,
+
+15
+00:00:52,170 --> 00:00:53,916
+liquidity depth and momentum.
+
+16
+00:00:53,966 --> 00:00:57,632
+Risk comes from liquidity, wash trading signals, volatility,
+
+17
+00:00:57,682 --> 00:01:00,110
+holder concentration and token security.
+
+18
+00:01:00,160 --> 00:01:01,844
+A token with mint authority,
+
+19
+00:01:01,894 --> 00:01:06,118
+freeze authority or thin liquidity can never be rated research-grade.
+
+20
+00:01:07,072 --> 00:01:11,689
+Discovery lists every pool the agent screened, including the ones it rejected,
+
+21
+00:01:11,739 --> 00:01:14,382
+sortable by opportunity, risk and confidence.
+
+22
+00:01:15,334 --> 00:01:19,308
+A research report pulls hourly and daily OHLCV, recent trades,
+
+23
+00:01:19,358 --> 00:01:22,747
+the token's pools across DEXes and its security data.
+
+24
+00:01:22,797 --> 00:01:24,175
+Then it goes on-chain.
+
+25
+00:01:24,225 --> 00:01:27,614
+It reads the mint account directly from a Solana RPC,
+
+26
+00:01:27,664 --> 00:01:29,691
+including Token-2022 extensions,
+
+27
+00:01:29,741 --> 00:01:34,818
+and counts the pool's recent signatures to cross-check CoinGecko's trade count.
+
+28
+00:01:34,868 --> 00:01:37,284
+If the two disagree, confidence drops.
+
+29
+00:01:38,237 --> 00:01:41,654
+The evidence behind each report is hashed with SHA-256.
+
+30
+00:01:41,704 --> 00:01:46,192
+A connected wallet can anchor that hash in a memo transaction on devnet.
+
+31
+00:01:46,242 --> 00:01:50,667
+It is devnet only, signed by the user, and never touches mainnet funds.
+
+32
+00:01:51,619 --> 00:01:55,315
+Wallet mode reads any wallet's SPL token holdings from Solana,
+
+33
+00:01:55,365 --> 00:01:58,396
+prices them with CoinGecko, and measures exit risk:
+
+34
+00:01:58,446 --> 00:02:00,934
+the position as a share of pool liquidity.
+
+35
+00:02:00,984 --> 00:02:04,559
+Phantom and other Wallet Standard wallets connect read-only.
+
+36
+00:02:05,508 --> 00:02:06,884
+Autonomy you can check.
+
+37
+00:02:06,934 --> 00:02:10,357
+A scheduled GitHub Actions agent scans every three hours
+
+38
+00:02:10,407 --> 00:02:13,705
+and appends each scan to a hash-chained public ledger.
+
+39
+00:02:13,755 --> 00:02:18,294
+As scans age, the track record grades past calls against CoinGecko prices,
+
+40
+00:02:18,344 --> 00:02:21,828
+and it reports false positives and misses, not just wins.
+
+41
+00:02:22,779 --> 00:02:27,887
+API health shows every endpoint, its plan tier, calls, latency and failures.
+
+42
+00:02:27,937 --> 00:02:28,838
+Without a key,
+
+43
+00:02:28,888 --> 00:02:33,724
+the app runs on CoinGecko's keyless API and falls back to GeckoTerminal.
+
+44
+00:02:33,774 --> 00:02:37,729
+With the hackathon Analyst key, it switches to the Pro API.
+
+45
+00:02:38,681 --> 00:02:40,011
+And it works on Android.
+
+46
+00:02:41,661 --> 00:02:43,395
+GIO Longtail Intelligence.
+
+47
+00:02:43,445 --> 00:02:46,483
+Discover what the market has not noticed yet.
+
+48
+00:02:46,533 --> 00:02:51,080
+Data by CoinGecko API, built on Solana for the Long Tail hackathon.
+
+49
+00:02:51,130 --> 00:02:52,521
+Not financial advice.
+
