@@ -152,3 +152,13 @@ export function parseTopHolders(json: any): { address: string; pct: number | nul
   if (!Array.isArray(h)) return [];
   return h.map((x: any) => ({ address: String(x.address || ""), pct: num(x.percentage) })).filter((x) => x.address);
 }
+
+export interface TokenMarket { address: string; symbol: string | null; name: string | null; image: string | null; coingeckoId: string | null; priceUsd: number | null; fdvUsd: number | null; liquidityUsd: number | null; volume24: number | null; launchpadCompleted: boolean | null }
+export function parseTokensMulti(json: any): TokenMarket[] {
+  const data = Array.isArray(json?.data) ? json.data : [];
+  return data.map((d: any) => d?.attributes).filter((a: any) => a && typeof a.address === "string").map((a: any) => ({
+    address: a.address, symbol: a.symbol ?? null, name: a.name ?? null, image: a.image_url && a.image_url !== "missing.png" ? a.image_url : null, coingeckoId: a.coingecko_coin_id ?? null,
+    priceUsd: num(a.price_usd), fdvUsd: num(a.fdv_usd), liquidityUsd: num(a.total_reserve_in_usd), volume24: num(a.volume_usd?.h24),
+    launchpadCompleted: typeof a.launchpad_details?.completed === "boolean" ? a.launchpad_details.completed : null,
+  }));
+}

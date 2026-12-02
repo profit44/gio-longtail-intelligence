@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "headers": [
+    { "source": "/GIO_LONGTAIL_DEMO.mp4", "headers": [ { "key": "Content-Type", "value": "video/mp4" }, { "key": "Cache-Control", "value": "public, max-age=86400" } ] }
+  ]
+}

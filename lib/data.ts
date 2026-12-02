@@ -27,3 +27,4 @@ export const fetchGlobal = (c: CgConfig) => get(c, "global", P.parseGlobal);
 export const fetchSolanaMarkets = (c: CgConfig) => get(c, "coinsMarkets", P.parseMarkets, {}, { vs_currency: "usd", category: "solana-ecosystem", order: "volume_desc", per_page: 100, page: 1, price_change_percentage: "1h,24h,7d" });
 export const fetchMarketChart = (c: CgConfig, id: string, days = 30) => get(c, "marketChart", P.parseMarketChart, { id }, { vs_currency: "usd", days });
 export const fetchTopHolders = (c: CgConfig, address: string) => get(c, "topHolders", P.parseTopHolders, { address });
+export const fetchTokensMulti = (c: CgConfig, addresses: string[]) => get(c, "tokensMulti", P.parseTokensMulti, { addresses: addresses.slice(0, 30).join(",") });

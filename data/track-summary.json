@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-02T14:42:40.340Z",
+  "chain": {
+    "ok": true,
+    "count": 1,
+    "brokenAt": null
+  },
+  "summary": {
+    "horizonHours": 6,
+    "scans": 1,
+    "graded": 0,
+    "pending": 30,
+    "notChecked": 0,
+    "flagged": {
+      "n": 0,
+      "useful": 0,
+      "falsePositive": 0,
+      "neutral": 0,
+      "unresolved": 0,
+      "avgReturnPct": null,
+      "medianReturnPct": null
+    },
+    "unflagged": {
+      "n": 0,
+      "missed": 0,
+      "unresolved": 0,
+      "avgReturnPct": null,
+      "medianReturnPct": null
+    },
+    "hitRatePct": null,
+    "falsePositiveRatePct": null,
+    "worstCaseFalsePositiveRatePct": null,
+    "edgePct": null,
+    "rules": {
+      "usefulPct": 10,
+      "falsePositivePct": -15,
+      "missedPct": 25
+    },
+    "note": "No discovery is older than 6h yet, so nothing can be graded. Results appear as the scheduled agent keeps scanning."
+  }
+}

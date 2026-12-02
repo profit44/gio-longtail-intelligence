@@ -11,10 +11,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "agent:run": "tsx scripts/run-agent.ts",
-    "proof": "tsx scripts/capture-api-proof.ts",
-    "smoke": "tsx scripts/live-smoke.ts",
-    "security:scan": "tsx scripts/security-scan.ts"
+    "agent:run": "tsx scripts/run-agent.mts",
+    "proof": "tsx scripts/capture-api-proof.mts",
+    "smoke": "tsx scripts/live-smoke.mts",
+    "security:scan": "tsx scripts/security-scan.mts"
   },
   "engines": {
     "node": ">=20"

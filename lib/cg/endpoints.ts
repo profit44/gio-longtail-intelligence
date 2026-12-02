@@ -31,6 +31,7 @@ export const ENDPOINTS = {
   tokenPools: { id: "tokenPools", path: "/onchain/networks/solana/tokens/:address/pools", family: "onchain", keylessCg: false, gtPath: "/networks/solana/tokens/:address/pools", minPlan: "demo", ttlSec: 300, purpose: "All pools for a token: liquidity fragmentation, cross-DEX comparison" },
   tokenInfo: { id: "tokenInfo", path: "/onchain/networks/solana/tokens/:address/info", family: "onchain", keylessCg: false, gtPath: "/networks/solana/tokens/:address/info", minPlan: "demo", ttlSec: 3600, purpose: "Token metadata, GT score, socials, mint/freeze authority flags" },
   tokenPrice: { id: "tokenPrice", path: "/onchain/simple/networks/solana/token_price/:addresses", family: "onchain", keylessCg: false, gtPath: "/simple/networks/solana/token_price/:addresses", minPlan: "demo", ttlSec: 60, purpose: "Batch prices for wallet holdings and track-record evaluation" },
+  tokensMulti: { id: "tokensMulti", path: "/onchain/networks/solana/tokens/multi/:addresses", family: "onchain", keylessCg: false, gtPath: "/networks/solana/tokens/multi/:addresses", minPlan: "demo", ttlSec: 120, purpose: "Batch token data (price, FDV, total liquidity, 24h volume) for wallet exit-risk and track-record grading" },
   topHolders: { id: "topHolders", path: "/onchain/networks/solana/tokens/:address/top_holders", family: "onchain", keylessCg: false, minPlan: "analyst", ttlSec: 1800, purpose: "Holder concentration (paid plans only)" },
 } as const satisfies Record<string, EndpointDef>;
 
