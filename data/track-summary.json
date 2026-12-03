@@ -1,40 +1,42 @@
 {
-  "at": "2026-12-03T00:12:25.107Z",
+  "at": "2026-12-03T00:17:20.340Z",
   "chain": {
     "ok": true,
-    "count": 3,
+    "count": 4,
     "brokenAt": null
   },
   "summary": {
     "horizonHours": 6,
-    "scans": 3,
+    "scans": 4,
     "graded": 63,
-    "pending": 30,
+    "pending": 64,
     "notChecked": 0,
+    "illiquid": 7,
     "flagged": {
       "n": 14,
-      "useful": 3,
-      "falsePositive": 9,
-      "neutral": 2,
+      "useful": 1,
+      "falsePositive": 12,
+      "neutral": 1,
       "unresolved": 0,
-      "avgReturnPct": 11035.2,
-      "medianReturnPct": -25.4
+      "avgReturnPct": -21.5,
+      "medianReturnPct": -24.6
     },
     "unflagged": {
       "n": 49,
-      "missed": 7,
+      "missed": 6,
       "unresolved": 0,
-      "avgReturnPct": 3.1,
-      "medianReturnPct": -3.5
+      "avgReturnPct": -4.5,
+      "medianReturnPct": -3.8
     },
-    "hitRatePct": 21.4,
-    "falsePositiveRatePct": 64.3,
-    "worstCaseFalsePositiveRatePct": 64.3,
-    "edgePct": 11032.1,
+    "hitRatePct": 7.1,
+    "falsePositiveRatePct": 85.7,
+    "worstCaseFalsePositiveRatePct": 85.7,
+    "edgePct": -16.9,
     "rules": {
       "usefulPct": 10,
       "falsePositivePct": -15,
-      "missedPct": 25
+      "missedPct": 25,
+      "minExitLiquidityUsd": 1000
     },
     "note": "Graded against current CoinGecko on-chain prices. Past records are never edited; every number here can be recomputed from data/ledger.jsonl."
   }
