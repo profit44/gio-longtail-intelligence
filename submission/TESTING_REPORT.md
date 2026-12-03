@@ -50,8 +50,19 @@
 | GitHub Actions secret `COINGECKO_API_KEY` and variable `COINGECKO_API_PLAN=pro` | Set |
 | Scheduled agent workflow, keyed | PASS: run 47001227153, `mode=pro`, 30 candidates in 23.9 s, ledger seq 2 appended, chain ok |
 | Vercel `COINGECKO_API_PLAN=pro` | Set |
-| Vercel `COINGECKO_API_KEY` | **NOT DONE.** The agent's tooling refuses to send a saved secret to Vercel by design, so the user must paste the key in the Vercel dashboard (Sensitive, Production) and redeploy. Until then, live `/health` shows `mode: keyless`. The live site still works, and it serves the keyed agent's snapshots and ledger from GitHub. |
+| Vercel `COINGECKO_API_KEY` (superseded, see below) | **NOT DONE** at the time. The agent's tooling refuses to send a saved secret to Vercel by design, so the user must paste the key in the Vercel dashboard (Sensitive, Production) and redeploy. Until then, live `/health` shows `mode: keyless`. The live site still works, and it serves the keyed agent's snapshots and ledger from GitHub. |
 | First real track-record grading (6 h horizon, 3 scans) | Graded 63, pending 30. A bug was found: one flagged token (BUFFETTINU) graded USEFUL at +154,717%, but its pool liquidity is now $0.015 (liquidity pulled), so the price can't be realised. **Fix:** a new ILLIQUID rule (current liquidity < $1K): a flagged call becomes a FALSE POSITIVE and its return is excluded from averages. It is published on /method and unit-tested. The ledger itself was not edited. |
 | Second keyed workflow run (after the ILLIQUID fix) | PASS: run 47001952828, `mode=pro`, 34 candidates in 10.2 s, ledger seq 3, chain ok (4 records) |
 | Live smoke against production after redeploy (3 Dec) | 7/7 PASS. `/health` shows `mode: keyless` (Vercel key not yet set). The radar serves the keyed GitHub-agent snapshot. `test-logs/live-smoke-2026-12-03.txt` |
 | Live track record (6 h, 4 scans, 3 Dec 07:20 WIB) | 63 graded, 64 pending. Flagged 14: 1 useful, 12 false positives (7 illiquid tokens counted against us), 1 neutral. **Hit rate 7.1%, false-positive rate 85.7%**, median flagged return −23.1%. 8 misses among 49 unflagged calls. Early and small-sample, but this is published as is. |
+
+## Live keyed production (3 Dec 2026, 07:41 WIB)
+The user added the key on Vercel as `COINGECKO_APY_KEY` (Sensitive, Production). Vercel cannot rename Sensitive variables, so the app now accepts that name as a tolerated alias after `COINGECKO_API_KEY` and `CG_API_KEY`. This is unit-tested in client.test.ts (63/63 vitest PASS). Commit `7a9bfc5`, deployment `dpl_9ZW2PPfXPkDN5xVPEyHDUHsEfMsR`.
+
+| Check | Result |
+|---|---|
+| Live `/health` | **PASS**: `mode: pro`, `keyConfigured: true`, `plan: pro`, `keyRejected: false`, ping ok via `coingecko-pro` (111 ms), Solana slot ok. The key is absent from the response. |
+| Live keyed radar scan (`/api/radar?fresh=1&wait=1`, one call) | **PASS**: scan `3a301b55ffe3f7bc`, mode pro, 28.1 s server-side (30.3 s end to end), 29 candidates, 6 deep dives, 10/10 steps ok, no warnings. Verdicts: 3 RESEARCH, 6 HIGH-RISK MOMENTUM, 19 WATCH, 1 NOISE. |
+| Live keyed research report with `top_holders` | **PASS**: CLOUD pool, mode pro, 8.2 s, top-10 holders 71.5%, largest 17.3%. Note: the verdict stayed RESEARCH. Concentration above 60% adds the maximum 15 risk points and a flag, but it is not a critical flag. This is a design choice that may be worth tightening. |
+| Live smoke test (keyed) | **7/7 PASS**: `test-logs/live-smoke-keyed-2026-12-03.txt` |
+| Secret check | The key value is absent from the health, radar and research responses, the smoke log and the repo |
