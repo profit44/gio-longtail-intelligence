@@ -9,7 +9,7 @@ npm run dev                     # http://localhost:3000
 ```
 
 - **No key:** the app runs on CoinGecko's keyless API with GeckoTerminal fallback.
-- **With the hackathon Analyst key:** set `COINGECKO_API_KEY=<key>` and `COINGECKO_API_PLAN=pro` in `.env.local`. Never commit that file; `.gitignore` excludes `.env*`.
+- **With the hackathon Analyst key:** set `COINGECKO_API_KEY=<key>` and `COINGECKO_API_PLAN=pro` in `.env.local`. Never commit that file; `.gitignore` excludes `.env*`. The key is looked up as `COINGECKO_API_KEY`, then `CG_API_KEY`, then `COINGECKO_APY_KEY`. The last is a tolerated alias, because the production Vercel variable has that name and Vercel can't rename Sensitive variables.
 - **Production build:** `npm run build && npm start`.
 - **One agent scan:** `npm run agent:run` appends to `data/ledger.jsonl` and `data/gio.db`.
 - **Tests:**

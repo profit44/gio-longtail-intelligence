@@ -27,7 +27,9 @@ export interface CgConfig {
 }
 
 export function configFromEnv(env: Record<string, string | undefined> = process.env): CgConfig {
-  const key = (env.COINGECKO_API_KEY || env.CG_API_KEY || "").trim();
+  // COINGECKO_APY_KEY is a tolerated alias (typo) for the existing production Vercel variable: Vercel cannot rename
+  // a Sensitive variable, so we accept it last rather than re-handling the secret. Canonical name: COINGECKO_API_KEY.
+  const key = (env.COINGECKO_API_KEY || env.CG_API_KEY || env.COINGECKO_APY_KEY || "").trim();
   const plan = (env.COINGECKO_API_PLAN || "pro").toLowerCase() === "demo" ? "demo" : "pro";
   return {
     apiKey: key || undefined,

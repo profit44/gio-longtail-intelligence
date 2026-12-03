@@ -34,6 +34,11 @@ describe("routing by plan", () => {
     expect(configFromEnv({ COINGECKO_API_KEY: "CG-x", COINGECKO_API_PLAN: "DEMO" }).plan).toBe("demo");
     expect(configFromEnv({ COINGECKO_API_KEY: "" }).apiKey).toBeUndefined();
   });
+  it("key lookup order: COINGECKO_API_KEY, then CG_API_KEY, then the tolerated alias COINGECKO_APY_KEY", () => {
+    expect(configFromEnv({ COINGECKO_APY_KEY: "CG-alias" }).apiKey).toBe("CG-alias");
+    expect(configFromEnv({ CG_API_KEY: "CG-b", COINGECKO_APY_KEY: "CG-alias" }).apiKey).toBe("CG-b");
+    expect(configFromEnv({ COINGECKO_API_KEY: "CG-a", CG_API_KEY: "CG-b", COINGECKO_APY_KEY: "CG-alias" }).apiKey).toBe("CG-a");
+  });
 });
 
 describe("reliability", () => {
