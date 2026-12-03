@@ -1,41 +1,41 @@
 {
-  "at": "2026-12-02T15:03:44.660Z",
+  "at": "2026-12-03T00:12:25.107Z",
   "chain": {
     "ok": true,
-    "count": 2,
+    "count": 3,
     "brokenAt": null
   },
   "summary": {
     "horizonHours": 6,
-    "scans": 2,
-    "graded": 0,
-    "pending": 63,
+    "scans": 3,
+    "graded": 63,
+    "pending": 30,
     "notChecked": 0,
     "flagged": {
-      "n": 0,
-      "useful": 0,
-      "falsePositive": 0,
-      "neutral": 0,
+      "n": 14,
+      "useful": 3,
+      "falsePositive": 9,
+      "neutral": 2,
       "unresolved": 0,
-      "avgReturnPct": null,
-      "medianReturnPct": null
+      "avgReturnPct": 11035.2,
+      "medianReturnPct": -25.4
     },
     "unflagged": {
-      "n": 0,
-      "missed": 0,
+      "n": 49,
+      "missed": 7,
       "unresolved": 0,
-      "avgReturnPct": null,
-      "medianReturnPct": null
+      "avgReturnPct": 3.1,
+      "medianReturnPct": -3.5
     },
-    "hitRatePct": null,
-    "falsePositiveRatePct": null,
-    "worstCaseFalsePositiveRatePct": null,
-    "edgePct": null,
+    "hitRatePct": 21.4,
+    "falsePositiveRatePct": 64.3,
+    "worstCaseFalsePositiveRatePct": 64.3,
+    "edgePct": 11032.1,
     "rules": {
       "usefulPct": 10,
       "falsePositivePct": -15,
       "missedPct": 25
     },
-    "note": "No discovery is older than 6h yet, so nothing can be graded. Results appear as the scheduled agent keeps scanning."
+    "note": "Graded against current CoinGecko on-chain prices. Past records are never edited; every number here can be recomputed from data/ledger.jsonl."
   }
 }
