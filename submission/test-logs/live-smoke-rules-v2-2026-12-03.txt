@@ -1,0 +1,7 @@
+PASS  GET /api/health  mode=pro ping=117ms via coingecko-pro; solana slot=476779926
+PASS  GET /api/radar  source=agent-snapshot scan=96df748c9dc3a189 at=2026-12-03T00:17:19.959Z candidates=34 attribution="Data by CoinGecko API"
+PASS  GET /api/research  pool=ASAxmEaTT1HFe3mVC3zbKDE4tuB28W7732XQrEMBM5W2 verdict=HIGH-RISK MOMENTUM hash=0fe12679f03baeb4…
+PASS  GET /api/wallet  holdings=7
+PASS  GET /api/track?horizon=6  ledger=github (live ledger) chainOk=true scans=5 graded=63 pending=95
+PASS  GET /api/ledger  public ledger 5 records (github (live ledger)), chain ok
+PASS  GET /GIO_LONGTAIL_DEMO.mp4  HTTP 200 video/mp4 17900473 bytes

@@ -28,7 +28,8 @@ Browser (Next.js 15 UI) ──► /api/radar ──► lib/service ──► lib
 ## Scoring (`lib/engine/scoring.ts`, shown on /method)
 - **Opportunity:** volumeAccel 25, breadth 20, depth 15, momentum 20 (with penalties for overextension and sell pressure), attentionGap 10, completeness 10. Missing inputs score 0.
 - **Risk:** liquidity 20, volumeReliability 20, volatility 15, concentration 15, security 20, age 5, freshness 5. Unknown inputs score 0.5, never "safe".
-- **Critical flags:** live mint authority, live freeze authority, risky Token-2022 extension, honeypot, liquidity under $20K.
+- **Critical flags:** live mint authority, live freeze authority, risky Token-2022 extension, honeypot, liquidity under $20K, and (from rules v2, 3 Dec 2026) top-10 holders owning more than 60%.
+- **Rules version:** `RULES_VERSION` (now `v2-2026-12-03`) is stamped on every ledger record from seq 4. It is covered by the record hash. Records 0–3 are v1 and stay unchanged.
 - **Confidence:** 70 × observed-input share + 30 × cross-source agreement.
 - **Verdicts:**
   - RESEARCH: opportunity ≥ 65, risk < 45, deep-dived, no critical flag
@@ -44,6 +45,22 @@ Each ledger record holds the scan's candidates with their entry price. Grading a
 - no price: UNRESOLVED, which counts in a worst-case false-positive rate
 - younger than H: PENDING
 - outside the per-request price budget: NOT CHECKED
+
+## Agent triggers (how "every 3 h" actually happens)
+GitHub's `schedule` event is best-effort, and in this repo it never fired by itself during the first 10 h. So there are three redundant triggers:
+1. **Self-relay:** each run ends with a `relay` job that sleeps about 175 min, then dispatches the next run with `GITHUB_TOKEN`. `workflow_dispatch` is the one event that token may trigger. A relay dispatches only if no newer run is active, so parallel chains collapse to one.
+2. **Staggered crons** (`17 */3 * * *` and `47 1-22/6 * * *` UTC) restart the chain if it breaks.
+3. **Manual dispatch.**
+
+Consistency:
+- Scans are serialised by job-level concurrency.
+- `MIN_INTERVAL_MIN=150` makes any trigger within 150 min of the last ledger record exit without scanning or writing.
+- The commit step rebases, and a conflicting push fails rather than rewriting.
+
+Limits:
+- A relay occupies a free GitHub-hosted runner while it sleeps.
+- If GitHub cancels it, the chain stops until a cron or manual run restarts it.
+- There is no independent off-GitHub trigger. A Vercel cron (Hobby: at most once per day per job, ±59 min) can't append to the GitHub ledger without a GitHub token, which we don't create.
 
 ## Serving model
 `/api/radar` returns a live scan up to 5 minutes old, or the agent snapshot instantly while it refreshes in the background (`after()`). The UI polls while refreshing and labels the source. `?wait=1` blocks, and `?fresh=1` forces a scan (rate-limited per IP).

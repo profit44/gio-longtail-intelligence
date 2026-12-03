@@ -66,3 +66,14 @@ The user added the key on Vercel as `COINGECKO_APY_KEY` (Sensitive, Production).
 | Live keyed research report with `top_holders` | **PASS**: CLOUD pool, mode pro, 8.2 s, top-10 holders 71.5%, largest 17.3%. Note: the verdict stayed RESEARCH. Concentration above 60% adds the maximum 15 risk points and a flag, but it is not a critical flag. This is a design choice that may be worth tightening. |
 | Live smoke test (keyed) | **7/7 PASS**: `test-logs/live-smoke-keyed-2026-12-03.txt` |
 | Secret check | The key value is absent from the health, radar and research responses, the smoke log and the repo |
+
+## Rules v2 and agent backup trigger (3 Dec 2026, 08:00–08:10 WIB)
+| Check | Result |
+|---|---|
+| Unit tests | **67/67 PASS**. New: concentration > 60% is critical and blocks RESEARCH (capped at HIGH-RISK MOMENTUM, or WATCH below 65); exactly 60% is not critical; the rules version is stamped and hash-covered; the committed v1 ledger still verifies. |
+| Min-interval guard (local) | PASS: with `MIN_INTERVAL_MIN=150` and the last record 44 min old, the agent printed `guard: … skipping` and exited 0 with no scan, no API calls and no file changes |
+| Keyed workflow with the new rules | PASS: run 47008163875 (forced), scan job success, ledger **seq 4 stamped `rules: v2-2026-12-03`**, mode pro, 31 candidates. The chain verifies (5 records). |
+| Self-relay chain | **STARTED, not yet proven.** The relay job of run 47008163875 is sleeping and should dispatch the next run at about 11:00 WIB (04:00 UTC). Whether GitHub keeps it running through the sleep is NOT TESTED yet. |
+| GitHub `schedule` self-fire | **Has not fired** (no `schedule` event in the run history up to 08:10 WIB). Kept as a backup restart only. |
+| Live rules v2 (production `3f1f933`) | PASS: CLOUD pool (top-10 holders 71.5%) went from RESEARCH (07:41) to **HIGH-RISK MOMENTUM**, with critical `concentrated-holders`. /method shows `Rules version v2-2026-12-03`. |
+| Live smoke test | **7/7 PASS** (`test-logs/live-smoke-rules-v2-2026-12-03.txt`), `/health` mode pro, `keyConfigured: true` |

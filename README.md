@@ -19,7 +19,7 @@ GIO Longtail Intelligence is an autonomous research agent for long-tail Solana t
 | **Discovery** (`/discover`) | Every pool the agent screened, including rejected ones, sortable by opportunity, risk and confidence. |
 | **Research report** (`/research/<pool>`) | Hourly and daily OHLCV, trades, cross-DEX pools, token security, the mint account read straight from Solana (Token-2022 extensions included), and pool signature activity used to cross-check CoinGecko's trade count. Ends in a SHA-256 report fingerprint you can optionally anchor on Solana **devnet** with your own wallet. |
 | **Wallet** (`/wallet`) | Connect Phantom or any Wallet Standard wallet (read-only), or paste an address. It reads SPL holdings from Solana, prices them with CoinGecko and measures **exit risk** (position size vs. pool liquidity). |
-| **Track record** (`/track`) | The public, hash-chained ledger of agent scans (written every 3 h by a GitHub Actions cron), graded at 1/6/24/72 h horizons: useful, false positive, neutral, missed, unresolved, pending. |
+| **Track record** (`/track`) | The public, hash-chained ledger of agent scans (written about every 3 h by a GitHub Actions agent: a self-relay chain plus backup crons and a min-interval guard), graded at 1/6/24/72 h horizons: useful, false positive, neutral, missed, unresolved, pending. |
 | **API health** (`/health`) | Mode (keyless, demo or pro), CoinGecko ping, Solana slot, and per-endpoint calls, latency, failures and plan tier. |
 | **Method** (`/method`) | All the score weights, flags, thresholds and grading rules. |
 
