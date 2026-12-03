@@ -122,3 +122,19 @@ describe("top_holders (paid plan)", () => {
     expect(r.flags.join(" ")).toMatch(/top-10 holders own 72\.0%/);
   });
 });
+
+describe("rules v2: holder concentration is critical", () => {
+  it("top-10 > 60% is a critical flag that blocks RESEARCH (capped at HIGH-RISK MOMENTUM)", () => {
+    const p = pool();
+    const r = riskScore({ pool: p, features: poolFeatures(p), holdersTop10Pct: 71.5 });
+    expect(r.critical).toContain("concentrated-holders");
+    expect(verdict(90, 20, { deepDived: true, critical: r.critical })).toBe("HIGH-RISK MOMENTUM");
+    expect(verdict(55, 20, { deepDived: true, critical: r.critical })).toBe("WATCH");
+  });
+  it("exactly 60% or less is not critical (still scored and flagged above 40%)", () => {
+    const p = pool();
+    const r = riskScore({ pool: p, features: poolFeatures(p), holdersTop10Pct: 60 });
+    expect(r.critical).not.toContain("concentrated-holders");
+    expect(r.flags.join(" ")).toMatch(/top-10 holders own 60\.0%/);
+  });
+});

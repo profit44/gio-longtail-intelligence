@@ -1,3 +1,4 @@
+import { RULES_VERSION } from "../engine/scoring";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -5,12 +6,14 @@ import type { RadarScan } from "../agent/pipeline";
 
 /** One compact, append-only, hash-chained record per radar scan. */
 export interface LedgerCandidate { pool: string; token: string; symbol: string | null; dex: string | null; priceUsd: number | null; liquidityUsd: number | null; opp: number; risk: number; conf: number; verdict: string; deep: boolean }
-export interface LedgerRecord { v: 1; seq: number; scanId: string; at: string; mode: string; agent: string; candidates: LedgerCandidate[]; prevHash: string; hash: string }
+export interface LedgerRecord { v: 1; seq: number; scanId: string; at: string; mode: string; agent: string; rules?: string; candidates: LedgerCandidate[]; prevHash: string; hash: string }
 export const GENESIS = "0".repeat(64);
 
 export function recordHash(r: Omit<LedgerRecord, "hash">): string {
-  const { v, seq, scanId, at, mode, agent, candidates, prevHash } = r;
-  return crypto.createHash("sha256").update(JSON.stringify({ v, seq, scanId, at, mode, agent, candidates, prevHash })).digest("hex");
+  const { v, seq, scanId, at, mode, agent, rules, candidates, prevHash } = r;
+  // `rules` (scoring rules version) exists from seq 4 onwards; older records hash exactly as before.
+  const body = rules === undefined ? { v, seq, scanId, at, mode, agent, candidates, prevHash } : { v, seq, scanId, at, mode, agent, rules, candidates, prevHash };
+  return crypto.createHash("sha256").update(JSON.stringify(body)).digest("hex");
 }
 
 export function toLedgerCandidates(scan: RadarScan): LedgerCandidate[] {
@@ -36,7 +39,7 @@ export function verifyChain(records: LedgerRecord[]): { ok: boolean; count: numb
 export interface Store { kind: string; list(): Promise<LedgerRecord[]>; append(scan: RadarScan, agent: string): Promise<LedgerRecord> }
 
 function nextRecord(prev: LedgerRecord | undefined, scan: RadarScan, agent: string): LedgerRecord {
-  const base = { v: 1 as const, seq: prev ? prev.seq + 1 : 0, scanId: scan.scanId, at: scan.generatedAt, mode: scan.mode, agent, candidates: toLedgerCandidates(scan), prevHash: prev ? prev.hash : GENESIS };
+  const base = { v: 1 as const, seq: prev ? prev.seq + 1 : 0, scanId: scan.scanId, at: scan.generatedAt, mode: scan.mode, agent, rules: RULES_VERSION, candidates: toLedgerCandidates(scan), prevHash: prev ? prev.hash : GENESIS };
   return { ...base, hash: recordHash(base) };
 }
 

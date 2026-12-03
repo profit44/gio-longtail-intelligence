@@ -80,3 +80,23 @@ describe("illiquid exits", () => {
     expect(g.summary.illiquid).toBe(1);
   });
 });
+
+describe("rules version stamping", () => {
+  it("new records carry the rules version; v1 records without it still verify", async () => {
+    const { recordHash, verifyChain, GENESIS } = await import("@/lib/store/ledger");
+    const { RULES_VERSION } = await import("@/lib/engine/scoring");
+    const old: any = { v: 1, seq: 0, scanId: "a", at: "2026-12-02T00:00:00Z", mode: "keyless", agent: "t", candidates: [], prevHash: GENESIS };
+    old.hash = recordHash(old);
+    const nu: any = { v: 1, seq: 1, scanId: "b", at: "2026-12-03T00:00:00Z", mode: "pro", agent: "t", rules: RULES_VERSION, candidates: [], prevHash: old.hash };
+    nu.hash = recordHash(nu);
+    expect(verifyChain([old, nu]).ok).toBe(true);
+    expect(recordHash({ ...nu, rules: "v1" })).not.toBe(nu.hash); // the version is covered by the hash
+    expect(RULES_VERSION).toMatch(/^v2-/);
+  });
+  it("the committed public ledger (v1 records) still verifies unchanged", async () => {
+    const fs = await import("node:fs");
+    const { verifyChain } = await import("@/lib/store/ledger");
+    const recs = fs.readFileSync("data/ledger.jsonl", "utf8").split("\n").filter(Boolean).map((l: string) => JSON.parse(l));
+    expect(verifyChain(recs).ok).toBe(true);
+  });
+});

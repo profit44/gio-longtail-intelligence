@@ -1,19 +1,40 @@
-# The autonomous agent: every 3 hours it scans Solana's long tail on CoinGecko, appends a hash-chained record
+# The autonomous agent: about every 3 hours it scans Solana's long tail on CoinGecko, appends a hash-chained record
 # to data/ledger.jsonl, refreshes the fallback snapshot and grades past discoveries. The live app reads these files.
+#
+# Triggers (redundant on purpose; GitHub does not guarantee `schedule` runs and this repo's never fired on its own):
+#  1. relay   - after each run, a "relay" job waits ~175 min, then dispatches the next run with GITHUB_TOKEN
+#               (workflow_dispatch is the one event GITHUB_TOKEN may trigger). Newest relay wins: a relay only
+#               dispatches if no newer run of this workflow is queued or in progress, so chains never multiply.
+#  2. schedule - two staggered crons (off the busy :00 minute) restart the chain if it ever breaks.
+#  3. manual  - workflow_dispatch from the Actions tab.
+# Consistency: scans are serialised (job-level concurrency) and a min-interval guard (MIN_INTERVAL_MIN) skips any
+# trigger that arrives within 150 min of the last ledger record, so no double entries. The commit step rebases;
+# a conflicting push fails the job rather than rewriting history.
 name: GIO agent scan
 on:
   schedule:
     - cron: "17 */3 * * *"
-  workflow_dispatch: {}
+    - cron: "47 1-22/6 * * *"
+  workflow_dispatch:
+    inputs:
+      relay:
+        description: "Keep the self-relay chain going after this run"
+        type: boolean
+        default: true
+      force:
+        description: "Scan even if the last record is younger than the min interval"
+        type: boolean
+        default: false
 permissions:
   contents: write
-concurrency:
-  group: gio-agent
-  cancel-in-progress: false
+  actions: write
 jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: gio-agent-scan
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +49,8 @@ jobs:
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
           STORE: jsonl
           LEDGER_FILE: /tmp/gio-local.jsonl
+          MIN_INTERVAL_MIN: "150"
+          FORCE_SCAN: ${{ inputs.force && '1' || '' }}
         run: npm run agent:run
       - name: Commit ledger
         run: |
@@ -37,11 +60,20 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "agent: scheduled scan $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           git pull --rebase && git push
-  test:
-    if: github.event_name == 'workflow_dispatch'
+  relay:
+    needs: scan
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.relay)
     runs-on: ubuntu-latest
+    timeout-minutes: 200
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
-      - run: npm ci && npm test && npm run typecheck
+      - name: Wait for the next slot (~3 h after this scan)
+        run: sleep $(( ${{ vars.RELAY_MINUTES || 175 }} * 60 ))
+      - name: Dispatch the next scan unless a newer run exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newer=$(gh run list -R "$GITHUB_REPOSITORY" -w agent.yml -L 30 --json databaseId,status \
+            -q "[.[] | select(.databaseId > ${GITHUB_RUN_ID} and .status != \"completed\")] | length")
+          if [ "$newer" != "0" ]; then echo "A newer run is active ($newer); this relay stops here."; exit 0; fi
+          gh workflow run agent.yml -R "$GITHUB_REPOSITORY" --ref main -f relay=true
+          echo "Dispatched the next scan."

@@ -47,7 +47,15 @@ export function opportunityScore(p: Pool, f: PoolFeatures, ctx: { trendingOnCoin
 export const RISK_WEIGHTS = { liquidity: 20, volumeReliability: 20, volatility: 15, concentration: 15, security: 20, age: 5, freshness: 5 } as const;
 
 /** Critical flags: any one of these blocks a RESEARCH verdict regardless of the scores. */
-export const CRITICAL = ["mint-authority", "freeze-authority", "risky-extension", "honeypot", "thin-liquidity"] as const;
+export const CRITICAL = ["mint-authority", "freeze-authority", "risky-extension", "honeypot", "thin-liquidity", "concentrated-holders"] as const;
+/** Top-10 holder share above this is a critical flag (added in rules v2). */
+export const CONCENTRATION_CRITICAL_PCT = 60;
+/**
+ * Scoring rules version, stamped on every new ledger record. Past records keep the rules they were made with.
+ *  v1 (2026-12-02): initial rules.
+ *  v2 (2026-12-03): top-10 holder share > 60% becomes a critical flag (blocks RESEARCH).
+ */
+export const RULES_VERSION = "v2-2026-12-03";
 
 export interface RiskInputs {
   pool: Pool; features: PoolFeatures; tokenInfo?: TokenInfo | null; mint?: MintInfo | null; rpcTop10Pct?: number | null; holdersTop10Pct?: number | null;
@@ -104,6 +112,7 @@ export function riskScore(x: RiskInputs): Score & { flags: string[]; critical: s
   const conSrc = x.holdersTop10Pct != null ? "CoinGecko top_holders" : x.tokenInfo?.top10Pct != null ? "CoinGecko token info holder distribution" : x.rpcTop10Pct != null ? "Solana getTokenLargestAccounts (includes pool/vault accounts)" : "";
   add("concentration", "Holder concentration", top10 === null ? null : top10 > 60 ? 1 : top10 > 40 ? 0.7 : top10 > 25 ? 0.4 : 0.15, top10 === null ? "holder distribution unavailable" : `top-10 holders own ${top10.toFixed(1)}% (${conSrc})`);
   if (top10 !== null && top10 > 40) flags.push(`Concentrated supply: top-10 holders own ${top10.toFixed(1)}%.`);
+  if (top10 !== null && top10 > CONCENTRATION_CRITICAL_PCT) critical.push("concentrated-holders");
 
   // security: mint/freeze authority (RPC is ground truth; CoinGecko flag is fallback), risky Token-2022 extensions, honeypot flag
   let sec: number | null = null; const secEv: string[] = [];

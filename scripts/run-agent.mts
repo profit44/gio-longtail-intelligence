@@ -17,6 +17,14 @@ import { trackRecord } from "../lib/agent/track";
 const cfg = configFromEnv();
 const rpcCfg = rpcConfigFromEnv();
 const agent = process.env.GITHUB_ACTIONS ? "github-actions/scheduled" : "local/manual";
+// Min-interval guard: several triggers (cron, self-relay, manual) may fire close together. If the public ledger already
+// has a record younger than MIN_INTERVAL_MIN, skip without scanning or writing (no double entries, no wasted credits).
+const minInterval = Number(process.env.MIN_INTERVAL_MIN || 0);
+if (minInterval > 0 && !process.env.FORCE_SCAN) {
+  const last = (await new JsonlStore(path.join(process.cwd(), "data", "ledger.jsonl")).list()).at(-1);
+  const ageMin = last ? (Date.now() - Date.parse(last.at)) / 60000 : Infinity;
+  if (ageMin < minInterval) { console.log(`guard: last record seq ${last!.seq} is ${ageMin.toFixed(0)} min old (< ${minInterval}); skipping this trigger.`); process.exit(0); }
+}
 const scan = await runRadar(cfg, rpcCfg);
 console.log(`scan ${scan.scanId} mode=${scan.mode} ${scan.candidates.length} candidates in ${scan.durationMs}ms`);
 for (const s of scan.steps) console.log(`  ${s.n}. [${s.status}] ${s.name}: ${s.detail}`);
