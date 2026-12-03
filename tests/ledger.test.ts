@@ -65,3 +65,18 @@ describe("track-record grading", () => {
     expect(want).toContain(r[1].candidates[0].token);
   });
 });
+
+describe("illiquid exits", () => {
+  it("a flagged token whose liquidity was pulled is a FALSE POSITIVE even if its quoted price soared", async () => {
+    const { grade } = await import("@/lib/engine/tracker");
+    const at = new Date(Date.now() - 10 * 3600_000).toISOString();
+    const rec: any = { v: 1, seq: 0, scanId: "x", at, mode: "keyless", agent: "t", prevHash: "0", hash: "h", candidates: [
+      { token: "A", pool: "p", symbol: "A", verdict: "HIGH-RISK MOMENTUM", priceUsd: 0.0001, opportunity: 80, risk: 60, confidence: 50 },
+      { token: "B", pool: "q", symbol: "B", verdict: "WATCH", priceUsd: 1, opportunity: 50, risk: 40, confidence: 50 } ] };
+    const g = grade([rec], { A: 0.27, B: 5 }, Date.now(), 6, undefined, { A: 0.015, B: 50000 });
+    expect(g.items[0].outcome).toBe("FALSE POSITIVE"); expect(g.items[0].illiquid).toBe(true);
+    expect(g.items[1].outcome).toBe("MISSED");
+    expect(g.summary.flagged.avgReturnPct).toBeNull(); // illiquid returns excluded from averages
+    expect(g.summary.illiquid).toBe(1);
+  });
+});

@@ -1,0 +1,90 @@
+{
+  "endpoint": "tokensMulti",
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/multi/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,So11111111111111111111111111111111111111112",
+    "headers": {
+      "Accept": "application/json",
+      "x-cg-pro-api-key": "<redacted>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "ms": 133,
+    "receivedAt": "2026-12-03T00:12:10.117Z",
+    "servedBy": "coingecko-pro",
+    "bytes": 1686,
+    "body": {
+      "data": [
+        {
+          "id": "solana_F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+          "type": "token",
+          "attributes": {
+            "address": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+            "name": "Warren Currency",
+            "symbol": "Warren",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/eaulyvtuz6at9fxw16ivwqh5nihi",
+            "coingecko_coin_id": null,
+            "total_supply": "21000000000000.0",
+            "normalized_total_supply": "21000000.0",
+            "price_usd": "0.04138518351",
+            "fdv_usd": "869088.853690877",
+            "total_reserve_in_usd": "82403.6795312552428928689096",
+            "volume_usd": {
+              "h24": "11608838.7984539"
+            },
+            "market_cap_usd": null,
+            "launchpad_details": {
+              "graduation_percentage": 100,
+              "completed": true,
+              "completed_at": "2026-12-01T23:17:44.000Z",
+              "migrated_destination_pool_address": "3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391"
+            }
+          },
+          "relationships": {
+            "top_pools": {
+              "data": [
+                {
+                  "id": "solana_3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
+                  "type": "pool"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "solana_So11111111111111111111111111111111111111112",
+          "type": "token",
+          "attributes": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL",
+            "decimals": 9,
+            "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+            "coingecko_coin_id": "wrapped-solana",
+            "total_supply": "13926975748975156.0",
+            "normalized_total_supply": "13926975.7489752",
+            "price_usd": "70.4787471567",
+            "fdv_usd": "981555802.469329",
+            "total_reserve_in_usd": "16095829187.84223229732899692325977090650146457286821601226077737711952790546783173840099941829320613402714115348910257493129150644",
+            "volume_usd": {
+              "h24": "2564956250.29301"
+            },
+            "market_cap_usd": "981555802.469332"
+          },
+          "relationships": {
+            "top_pools": {
+              "data": [
+                {
+                  "id": "solana_8cMgHPCdGTUxRgxtbBWss47dVK7Qeqi6F6Y4sPmDkatZ",
+                  "type": "pool"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

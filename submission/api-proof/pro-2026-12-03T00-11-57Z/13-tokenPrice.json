@@ -1,0 +1,30 @@
+{
+  "endpoint": "tokenPrice",
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,So11111111111111111111111111111111111111112",
+    "headers": {
+      "Accept": "application/json",
+      "x-cg-pro-api-key": "<redacted>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "ms": 294,
+    "receivedAt": "2026-12-03T00:12:10.962Z",
+    "servedBy": "coingecko-pro",
+    "bytes": 307,
+    "body": {
+      "data": {
+        "id": "e87e1963-531e-473a-98df-dfff15ca53d9",
+        "type": "simple_token_price",
+        "attributes": {
+          "token_prices": {
+            "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4": "0.04138518350908938548961798246489077419743296614982402887092728",
+            "So11111111111111111111111111111111111111112": "70.478747156686824083840624901"
+          }
+        }
+      }
+    }
+  }
+}

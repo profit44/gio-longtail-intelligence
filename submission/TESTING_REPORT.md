@@ -3,7 +3,7 @@
 ## Summary
 | Suite | Result | Where |
 |---|---|---|
-| Unit and mocked-route tests (vitest) | **60/60 PASS** | `npm test`, `tests/*.test.ts`. Fixtures are real recorded API responses. |
+| Unit and mocked-route tests (vitest) | **62/62 PASS** (3 Dec: +1 top_holders scoring, +1 illiquid-exit grading) | `npm test`, `tests/*.test.ts`. Fixtures are real recorded API responses. |
 | TypeScript typecheck | PASS | `npm run typecheck` |
 | Secret scan | PASS (137 files, no credentials) | `npm run security:scan` |
 | Playwright e2e, local production build (desktop 1440×900 and Android Pixel 7) | **18/18 PASS** | `npm run test:e2e` |
@@ -19,8 +19,9 @@
 | Backend endpoints (radar, research, wallet, track, ledger, anchor, health) | PASS | routes.test.ts, live smoke |
 | Frontend (all 7 screens) | PASS | e2e, desktop and Android, local and live |
 | CoinGecko integration (keyless, live) | PASS | api-proof, live smoke, /health |
-| CoinGecko pro and demo modes (host, header, key never in URL) | PASS (mocked) / **NOT TESTED live**, because no key | client.test.ts |
-| `top_holders` (Analyst only) | **NOT TESTED** (needs a key) | — |
+| CoinGecko Pro mode with the hackathon Analyst key | **PASS live (3 Dec)**. All 15 endpoints returned HTTP 200 on pro-api.coingecko.com, and the key never appears in proof files or logs. | api-proof/pro-2026-12-03T00-11-57Z |
+| CoinGecko Demo-key mode | PASS (mocked) / NOT TESTED live (no Demo key) | client.test.ts |
+| `top_holders` (Analyst only) | **PASS live (3 Dec)**. Wired into research reports: a keyed report showed top-10 = 39.6%, used in the risk score. | api-proof/pro-…/15-topHolders.json |
 | Solana RPC reads (mint, signatures, tx decode, holdings, slot) | PASS (live and mocked) | solana.test.ts, api-proof, e2e |
 | `getTokenLargestAccounts` | **FAIL on public RPC (429, always)**. Handled as missing data. With a dedicated RPC: NOT TESTED. | api-proof/19 |
 | Wallet connect (Wallet Standard) | PASS with a mocked Wallet Standard wallet | e2e "wallet: Wallet Standard connect" |
@@ -38,3 +39,16 @@
 | Mobile responsiveness (no horizontal overflow) | PASS (Pixel 7) | e2e |
 | Optional LLM summaries | **NOT IMPLEMENTED** (deterministic agent only) | — |
 | Demo video served (video/mp4, 17.9 MB) | PASS | live smoke |
+
+## Keyed update (3 Dec 2026, 07:10–07:30 WIB)
+| Check | Result |
+|---|---|
+| Key type | Pro-type (Analyst hackathon key): pro-api `/ping` 200, while `api.coingecko.com` rejected it with error 10010. `/key` shows 500 RPM and 500k credits. |
+| Pro API proof capture (15 endpoints) | 15/15 PASS (HTTP 200). Solana RPC 7/8 ok; getTokenLargestAccounts still 429 on the public RPC. |
+| Local keyed radar scan | PASS: 22.1 s, 30 candidates, 6 deep dives, 10/10 steps ok, 31 calls all 200 |
+| Local keyed research report incl. top_holders | PASS: 14.1 s, top-10 holders 39.6% |
+| GitHub Actions secret `COINGECKO_API_KEY` and variable `COINGECKO_API_PLAN=pro` | Set |
+| Scheduled agent workflow, keyed | PASS: run 47001227153, `mode=pro`, 30 candidates in 23.9 s, ledger seq 2 appended, chain ok |
+| Vercel `COINGECKO_API_PLAN=pro` | Set |
+| Vercel `COINGECKO_API_KEY` | **NOT DONE.** The agent's tooling refuses to send a saved secret to Vercel by design, so the user must paste the key in the Vercel dashboard (Sensitive, Production) and redeploy. Until then, live `/health` shows `mode: keyless`. The live site still works, and it serves the keyed agent's snapshots and ledger from GitHub. |
+| First real track-record grading (6 h horizon, 3 scans) | Graded 63, pending 30. A bug was found: one flagged token (BUFFETTINU) graded USEFUL at +154,717%, but its pool liquidity is now $0.015 (liquidity pulled), so the price can't be realised. **Fix:** a new ILLIQUID rule (current liquidity < $1K): a flagged call becomes a FALSE POSITIVE and its return is excluded from averages. It is published on /method and unit-tested. The ledger itself was not edited. |

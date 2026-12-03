@@ -1,0 +1,177 @@
+{
+  "capturedAt": "2026-12-03T00:12:24.975Z",
+  "mode": "pro",
+  "keyConfigured": true,
+  "samplePool": "3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
+  "sampleToken": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+  "calls": [
+    {
+      "id": "ping",
+      "url": "https://pro-api.coingecko.com/api/v3/ping",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 151,
+      "bytes": 34
+    },
+    {
+      "id": "global",
+      "url": "https://pro-api.coingecko.com/api/v3/global",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 79,
+      "bytes": 3736
+    },
+    {
+      "id": "searchTrending",
+      "url": "https://pro-api.coingecko.com/api/v3/search/trending",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 138,
+      "bytes": 74965
+    },
+    {
+      "id": "coinsMarkets",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/markets",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 1082,
+      "bytes": 94771
+    },
+    {
+      "id": "trendingPools",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/trending_pools",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 35,
+      "bytes": 40747
+    },
+    {
+      "id": "newPools",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/new_pools",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 15,
+      "bytes": 37714
+    },
+    {
+      "id": "pool",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 140,
+      "bytes": 2607
+    },
+    {
+      "id": "poolOhlcv",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391/ohlcv/hour",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 2739,
+      "bytes": 3342
+    },
+    {
+      "id": "poolTrades",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391/trades",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 823,
+      "bytes": 296053
+    },
+    {
+      "id": "tokenInfo",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 165,
+      "bytes": 1454
+    },
+    {
+      "id": "tokenPools",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 307,
+      "bytes": 36157
+    },
+    {
+      "id": "tokensMulti",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/multi/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,So11111111111111111111111111111111111111112",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 133,
+      "bytes": 1686
+    },
+    {
+      "id": "tokenPrice",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,So11111111111111111111111111111111111111112",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 294,
+      "bytes": 307
+    },
+    {
+      "id": "marketChart",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/market_chart",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 96,
+      "bytes": 73898
+    },
+    {
+      "id": "topHolders",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/top_holders",
+      "servedBy": "coingecko-pro",
+      "status": 200,
+      "ms": 120,
+      "bytes": 1628
+    },
+    {
+      "id": "rpc:getSlot",
+      "url": "https://api.mainnet-beta.solana.com",
+      "status": "ok",
+      "ms": 1622
+    },
+    {
+      "id": "rpc:getAccountInfo",
+      "url": "https://api.mainnet-beta.solana.com",
+      "status": "ok",
+      "ms": 465
+    },
+    {
+      "id": "rpc:getSignaturesForAddress",
+      "url": "https://api.mainnet-beta.solana.com",
+      "status": "ok",
+      "ms": 476
+    },
+    {
+      "id": "rpc:getTransaction",
+      "url": "https://api.mainnet-beta.solana.com",
+      "status": "ok",
+      "ms": 500
+    },
+    {
+      "id": "rpc:getTokenLargestAccounts",
+      "url": "https://api.mainnet-beta.solana.com",
+      "status": "error 429",
+      "ms": 464
+    },
+    {
+      "id": "rpc:getTokenAccountsByOwner",
+      "url": "https://api.mainnet-beta.solana.com",
+      "status": "ok",
+      "ms": 1422
+    },
+    {
+      "id": "rpc:getSignaturesForAddress",
+      "url": "https://api.devnet.solana.com",
+      "status": "ok",
+      "ms": 1665
+    },
+    {
+      "id": "rpc:getTransaction",
+      "url": "https://api.devnet.solana.com",
+      "status": "ok",
+      "ms": 478
+    }
+  ]
+}

@@ -50,7 +50,7 @@ export const RISK_WEIGHTS = { liquidity: 20, volumeReliability: 20, volatility: 
 export const CRITICAL = ["mint-authority", "freeze-authority", "risky-extension", "honeypot", "thin-liquidity"] as const;
 
 export interface RiskInputs {
-  pool: Pool; features: PoolFeatures; tokenInfo?: TokenInfo | null; mint?: MintInfo | null; rpcTop10Pct?: number | null;
+  pool: Pool; features: PoolFeatures; tokenInfo?: TokenInfo | null; mint?: MintInfo | null; rpcTop10Pct?: number | null; holdersTop10Pct?: number | null;
   candles?: Candle[]; trades?: Trade[]; staleData?: boolean;
 }
 
@@ -100,8 +100,8 @@ export function riskScore(x: RiskInputs): Score & { flags: string[]; critical: s
   add("volatility", "Price volatility", vol, volEv || "no price history");
 
   // concentration: CoinGecko holder distribution first, on-chain largest accounts second
-  const top10 = x.tokenInfo?.top10Pct ?? x.rpcTop10Pct ?? null;
-  const conSrc = x.tokenInfo?.top10Pct != null ? "CoinGecko token info holder distribution" : x.rpcTop10Pct != null ? "Solana getTokenLargestAccounts (includes pool/vault accounts)" : "";
+  const top10 = x.holdersTop10Pct ?? x.tokenInfo?.top10Pct ?? x.rpcTop10Pct ?? null;
+  const conSrc = x.holdersTop10Pct != null ? "CoinGecko top_holders" : x.tokenInfo?.top10Pct != null ? "CoinGecko token info holder distribution" : x.rpcTop10Pct != null ? "Solana getTokenLargestAccounts (includes pool/vault accounts)" : "";
   add("concentration", "Holder concentration", top10 === null ? null : top10 > 60 ? 1 : top10 > 40 ? 0.7 : top10 > 25 ? 0.4 : 0.15, top10 === null ? "holder distribution unavailable" : `top-10 holders own ${top10.toFixed(1)}% (${conSrc})`);
   if (top10 !== null && top10 > 40) flags.push(`Concentrated supply: top-10 holders own ${top10.toFixed(1)}%.`);
 

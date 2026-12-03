@@ -108,3 +108,17 @@ describe("verdicts and cards", () => {
     expect(exitRisk(null, 1e6).label).toBe("UNPRICED");
   });
 });
+
+describe("top_holders (paid plan)", () => {
+  it("CoinGecko top_holders concentration takes precedence and is attributed", async () => {
+    const { riskScore } = await import("@/lib/engine/scoring");
+    const { parsePools } = await import("@/lib/cg/parse");
+    const { poolFeatures } = await import("@/lib/engine/features");
+    const fx = (await import("./helpers")).fx;
+    const pool = parsePools(fx("trending-pools"))[0];
+    const r = riskScore({ pool, features: poolFeatures(pool), holdersTop10Pct: 72, rpcTop10Pct: 10 });
+    const c = r.components.find((x: any) => x.key === "concentration" || x.id === "concentration" || /concentration/i.test(x.label));
+    expect(JSON.stringify(c)).toContain("CoinGecko top_holders");
+    expect(r.flags.join(" ")).toMatch(/top-10 holders own 72\.0%/);
+  });
+});

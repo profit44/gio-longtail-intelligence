@@ -1,0 +1,21 @@
+{
+  "endpoint": "ping",
+  "request": {
+    "method": "GET",
+    "url": "https://pro-api.coingecko.com/api/v3/ping",
+    "headers": {
+      "Accept": "application/json",
+      "x-cg-pro-api-key": "<redacted>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "ms": 151,
+    "receivedAt": "2026-12-03T00:11:58.399Z",
+    "servedBy": "coingecko-pro",
+    "bytes": 34,
+    "body": {
+      "gecko_says": "(V3) To the Moon!"
+    }
+  }
+}

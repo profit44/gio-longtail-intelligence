@@ -17,7 +17,7 @@ export interface ResearchReport {
   card: Card; claims: Claim[];
   markets: { pool: string; dex: string | null; name: string; liquidityUsd: number | null; volume24: number | null; priceUsd: number | null; deviationPct: number | null }[];
   candles: Candle[]; daily: Candle[]; history30d: { t: number; price: number }[];
-  onchain: { mint: MintInfo | null; largest: { top10Pct: number | null; top1Pct: number | null; error?: string } | null; poolActivity: ActivitySummary | null; sampleTx: { sig: string; dex: string[]; ok: boolean; feeSol: number | null }[] };
+  onchain: { mint: MintInfo | null; topHolders: { top1Pct: number | null; top10Pct: number | null; list: { address: string; pct: number | null }[]; error?: string } | null; largest: { top10Pct: number | null; top1Pct: number | null; error?: string } | null; poolActivity: ActivitySummary | null; sampleTx: { sig: string; dex: string[]; ok: boolean; feeSol: number | null }[] };
   tokenInfo: TokenInfo | null; steps: Step[]; sources: SourceRef[]; warnings: string[];
   hash: string; // sha256 of the canonical evidence payload: anchor this on Solana devnet
 }
@@ -68,11 +68,21 @@ export async function researchPool(cfg: CgConfig, rpcCfg: RpcConfig, poolAddress
   const [mint, act] = await Promise.allSettled([getMintInfo(rpcCfg, pool.baseToken.address), getActivity(rpcCfg, poolAddress, 200)]);
   const mintInfo = mint.status === "fulfilled" ? mint.value : null;
   const activity = act.status === "fulfilled" ? act.value : null;
+  // Paid plans only: CoinGecko top_holders gives holder-level concentration (keyless/demo skip it, no wasted call).
+  let topHolders: ResearchReport["onchain"]["topHolders"] = null;
+  if (effectiveMode(cfg) === "pro") {
+    try {
+      const th = await D.fetchTopHolders(cfg, pool.baseToken.address); sources.push(th.ref);
+      const list = th.value.slice(0, 10);
+      const known = list.filter((h) => h.pct !== null);
+      topHolders = { top1Pct: list[0]?.pct ?? null, top10Pct: known.length ? round(known.reduce((a, h) => a + (h.pct || 0), 0), 2) : null, list };
+    } catch (e) { topHolders = { top1Pct: null, top10Pct: null, list: [], error: (e as Error).message }; warnings.push(`top_holders: ${(e as Error).message}`); }
+  }
   let largest: ResearchReport["onchain"]["largest"] = null;
   try { const l = await getLargestAccounts(rpcCfg, pool.baseToken.address, mintInfo?.supply ?? null); largest = { top10Pct: l.top10Pct, top1Pct: l.top1Pct }; }
   catch (e) { largest = { top10Pct: null, top1Pct: null, error: (e as Error).message }; }
   const sampleTx = activity ? (await labelTransactions(rpcCfg, activity.signatures.filter((x) => !x.err).slice(0, 3).map((x) => x.sig))).map((x) => ({ sig: x.sig, dex: x.dex, ok: x.ok, feeSol: x.feeSol })) : [];
-  const risk = riskScore({ pool, features: f, tokenInfo, mint: mintInfo, rpcTop10Pct: largest?.top10Pct ?? null, candles, trades: tradeList, staleData: sources.some((s) => s.stale) });
+  const risk = riskScore({ pool, features: f, tokenInfo, mint: mintInfo, holdersTop10Pct: topHolders?.top10Pct ?? null, rpcTop10Pct: largest?.top10Pct ?? null, candles, trades: tradeList, staleData: sources.some((s) => s.stale) });
   steps.push({ n: 7, name: "Evaluate security risks", status: mintInfo || tokenInfo ? "ok" : "failed", detail: `${risk.flags.length} risk flags, ${risk.critical.length} critical (${risk.critical.join(", ") || "none"})`, ms: t() - s0 });
   const xc = crossCheckRatio(pool, activity);
   steps.push({ n: 8, name: "Cross-check Solana on-chain information", status: mintInfo && activity ? "ok" : "partial", detail: `mint ${mintInfo ? "read" : "unavailable"}; pool activity ${activity ? `${activity.sampled} signatures` : "unavailable"}; largest accounts ${largest?.error ? "unavailable (" + largest.error + ")" : "read"}; ${sampleTx.length} transactions decoded`, ms: 0 });
@@ -96,6 +106,7 @@ export async function researchPool(cfg: CgConfig, rpcCfg: RpcConfig, poolAddress
   if (dailyC.length >= 2) claims.push({ kind: "FACT", text: `${dailyC.length}-day range ${usd(Math.min(...dailyC.map((c) => c.l)))} – ${usd(Math.max(...dailyC.map((c) => c.h)))}; now ${pct(((dailyC.at(-1)!.c - dailyC[0].o) / dailyC[0].o) * 100)} since the first daily candle.`, source: daily.status === "fulfilled" ? daily.value.ref : undefined });
   if (markets.length > 1) claims.push({ kind: "FACT", text: `Trades in ${deep.length} pools; the deepest holds ${usd(Math.max(...deep.map((p) => p.liquidityUsd || 0)))}. Max price gap between pools ${maxDev.toFixed(2)}%.`, source: tokenPools.status === "fulfilled" ? tokenPools.value.ref : undefined });
   if (maxDev > 3) claims.push({ kind: "ESTIMATE", text: `A ${maxDev.toFixed(1)}% price gap between pools suggests thin, fragmented liquidity or a stale pool.` });
+  if (topHolders?.top10Pct != null) claims.push({ kind: "FACT", text: `CoinGecko top_holders: the 10 largest holders own ${topHolders.top10Pct.toFixed(1)}% of supply; the largest holds ${topHolders.top1Pct?.toFixed(1) ?? "n/a"}%.`, source: sources.find((x) => x.endpoint === "topHolders") });
   if (largest?.top10Pct != null) claims.push({ kind: "ESTIMATE", text: `On-chain top-10 token accounts hold ${largest.top10Pct.toFixed(1)}% of supply (accounts include pool vaults and exchanges, so this overstates individual concentration).`, source: solRef("getTokenLargestAccounts") });
   if (sampleTx.length) claims.push({ kind: "FACT", text: `Decoded ${sampleTx.length} recent pool transactions on Solana: programs ${[...new Set(sampleTx.flatMap((x) => x.dex))].join(", ") || "none of the labelled DEXes"}.`, source: solRef("getTransaction") });
   claims.push({ kind: "OPINION", text: VERDICT_TEXT[v] });
@@ -107,6 +118,6 @@ export async function researchPool(cfg: CgConfig, rpcCfg: RpcConfig, poolAddress
     reportId: hash.slice(0, 16), generatedAt: evidencePayload.at, mode: effectiveMode(cfg), durationMs: Date.now() - started,
     subject: { pool: pool.address, token: pool.baseToken.address, symbol: pool.baseToken.symbol, name: tokenInfo?.name ?? pool.baseToken.name, dex: pool.dex, image: tokenInfo?.image ?? pool.baseToken.image },
     verdict: v, verdictText: VERDICT_TEXT[v], opportunity, risk, confidence: conf, card, claims, markets, candles, daily: dailyC, history30d,
-    onchain: { mint: mintInfo, largest, poolActivity: activity, sampleTx }, tokenInfo, steps, sources, warnings, hash,
+    onchain: { mint: mintInfo, topHolders, largest, poolActivity: activity, sampleTx }, tokenInfo, steps, sources, warnings, hash,
   };
 }

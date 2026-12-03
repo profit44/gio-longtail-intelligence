@@ -1,0 +1,25 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "request": {
+    "method": "getTokenLargestAccounts",
+    "params": [
+      "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+      {
+        "commitment": "confirmed"
+      }
+    ]
+  },
+  "response": {
+    "http": 429,
+    "ms": 463,
+    "receivedAt": "2026-12-03T00:12:19.309Z",
+    "body": {
+      "jsonrpc": "2.0",
+      "error": {
+        "code": 429,
+        "message": "Too many requests for a specific RPC call"
+      },
+      "id": 1
+    }
+  }
+}

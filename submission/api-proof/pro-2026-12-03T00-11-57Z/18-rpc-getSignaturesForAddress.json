@@ -1,0 +1,76 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "request": {
+    "method": "getSignaturesForAddress",
+    "params": [
+      "3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
+      {
+        "limit": 50,
+        "commitment": "confirmed"
+      }
+    ]
+  },
+  "response": {
+    "http": 200,
+    "ms": 475,
+    "receivedAt": "2026-12-03T00:12:16.944Z",
+    "body": {
+      "jsonrpc": "2.0",
+      "result": [
+        {
+          "blockTime": 1796256735,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "2Ub58tGn2Ut6iUyNrgdZn6vJcnJktYipnoLUqa627KHZLQiZsCz8KUrkg74cVSJ8ZMVwkQJUjfazu5qY8wTVjmUj",
+          "slot": 476765232,
+          "transactionIndex": 32
+        },
+        {
+          "blockTime": 1796256729,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "evDzTGPcC6SeFGUnUX7FpvbS5fWdC7gwjCV3i3vt56jJFUAm5YXK2dncdP7jzqR4YyYiew8T7o5EQSEX1rZKkGa",
+          "slot": 476765204,
+          "transactionIndex": 379
+        },
+        {
+          "blockTime": 1796256719,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "2hTpiuB8T86TYRY84GDti7oh2ncs124oiwDiNo9KTGWUEcJH1ASe3Jvbt3KPUMPEDyDqspikqPLY89nBAMATdL14",
+          "slot": 476765159,
+          "transactionIndex": 53
+        },
+        {
+          "blockTime": 1796256691,
+          "confirmationStatus": "finalized",
+          "err": null,
+          "memo": null,
+          "signature": "2nhrMXbwKm9xD6faTZ1W7YRF49oaDzhQGV3AmY83g5ao74VqK6QJ4u1FC1Gcc5UsfBiX4f1ozrmc3i5QQoeWxhXQ",
+          "slot": 476765028,
+          "transactionIndex": 248
+        },
+        {
+          "blockTime": 1796256678,
+          "confirmationStatus": "finalized",
+          "err": {
+            "InstructionError": [
+              0,
+              {
+                "Custom": 6000
+              }
+            ]
+          },
+          "memo": null,
+          "signature": "JpZfRDjS3moJ1eKA3bh87MHxmF1yXXfr21NYq2SH2FRmkT8sbPyiabsP9fEER4C5Znm3EpXZWutSSkjVfYpiB7B",
+          "slot": 476764966,
+          "transactionIndex": 149
+        }
+      ],
+      "id": 1
+    }
+  }
+}

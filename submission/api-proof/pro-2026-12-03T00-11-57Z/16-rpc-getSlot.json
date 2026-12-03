@@ -1,0 +1,21 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "request": {
+    "method": "getSlot",
+    "params": [
+      {
+        "commitment": "confirmed"
+      }
+    ]
+  },
+  "response": {
+    "http": 200,
+    "ms": 1622,
+    "receivedAt": "2026-12-03T00:12:14.603Z",
+    "body": {
+      "jsonrpc": "2.0",
+      "result": 476765226,
+      "id": 1
+    }
+  }
+}
