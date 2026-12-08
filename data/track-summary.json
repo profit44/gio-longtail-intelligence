@@ -1,37 +1,37 @@
 {
-  "at": "2026-12-08T04:28:36.188Z",
+  "at": "2026-12-08T07:24:31.771Z",
   "chain": {
     "ok": true,
-    "count": 42,
+    "count": 43,
     "brokenAt": null
   },
   "summary": {
     "horizonHours": 6,
-    "scans": 42,
-    "graded": 1230,
-    "pending": 101,
-    "notChecked": 0,
-    "illiquid": 126,
+    "scans": 43,
+    "graded": 1258,
+    "pending": 105,
+    "notChecked": 6,
+    "illiquid": 133,
     "flagged": {
-      "n": 303,
+      "n": 314,
       "useful": 22,
-      "falsePositive": 202,
-      "neutral": 79,
+      "falsePositive": 216,
+      "neutral": 76,
       "unresolved": 0,
-      "avgReturnPct": -36.3,
-      "medianReturnPct": -19.7
+      "avgReturnPct": -37.2,
+      "medianReturnPct": -21.2
     },
     "unflagged": {
-      "n": 927,
-      "missed": 50,
+      "n": 944,
+      "missed": 51,
       "unresolved": 0,
-      "avgReturnPct": -23.2,
-      "medianReturnPct": -9.8
+      "avgReturnPct": -22.9,
+      "medianReturnPct": -9.5
     },
-    "hitRatePct": 7.3,
-    "falsePositiveRatePct": 66.7,
-    "worstCaseFalsePositiveRatePct": 66.7,
-    "edgePct": -13.1,
+    "hitRatePct": 7,
+    "falsePositiveRatePct": 68.8,
+    "worstCaseFalsePositiveRatePct": 68.8,
+    "edgePct": -14.3,
     "rules": {
       "usefulPct": 10,
       "falsePositivePct": -15,
